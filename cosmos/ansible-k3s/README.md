@@ -146,7 +146,7 @@ The cluster is configured with the following settings:
 | `service-cidr` | 10.43.0.0/16, 2001:cafe:43::/112 | Service network CIDRs (IPv4/IPv6) |
 | `node-ip` | 192.168.1.66, fe80::be24:11ff:fe0f:5e1d | Node IPs (IPv4/IPv6) |
 | `flannel-backend` | none | External CNI (Flannel disabled) |
-| `kube-proxy-arg` | proxy-mode=ipvs | Use IPVS for kube-proxy |
+| `kube-proxy-arg` | proxy-mode=ipvs, ipvs-strict-arp=true | IPVS kube-proxy; strict ARP so only MetalLB answers ARP for LoadBalancer IPs |
 
 ### Disabled Components
 
