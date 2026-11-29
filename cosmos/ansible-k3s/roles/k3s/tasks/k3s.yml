@@ -43,6 +43,11 @@
         - "node-cidr-mask-size-ipv6=112"
       kube-proxy-arg:
         - "proxy-mode=ipvs"
+        # MetalLB L2 requires strict ARP in IPVS mode. Without it the master answered ARP for every
+        # LoadBalancer IP bound to kube-ipvs0, including wolf's (externalTrafficPolicy Local, pod on
+        # titania-gpu), then forwarded with SNAT: Moonlight clients all appeared as the master's
+        # Cilium IP and Wolf decrypted one client's control stream with another session's key.
+        - "ipvs-strict-arp=true"
       cluster-cidr:
         - "{{ k3s_cluster_cidr_v4 }}"
         - "{{ k3s_cluster_cidr_v6 }}"
