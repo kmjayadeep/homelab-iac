@@ -53,6 +53,11 @@ variable "external_secrets_roles" {
       kubernetes_namespace = "external-dns"
       secret_paths         = ["services/cloudflare/dns-cboxlab"]
     }
+    flux-github-status = {
+      kubernetes_namespace = "flux-system"
+      service_account_name = "external-secrets-vault-flux-github"
+      secret_paths         = ["services/github/flux-commit-status"]
+    }
     gpu-portal = {
       kubernetes_namespace = "gpu-portal"
       secret_paths         = ["apps/gpu-portal/ui-basic-auth"]
