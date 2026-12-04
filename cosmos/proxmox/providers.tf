@@ -6,7 +6,7 @@ terraform {
     }
     minio = {
       source  = "aminueza/minio"
-      version = "3.46.4"
+      version = "3.48.1"
     }
     proxmox-bpg = {
       source  = "bpg/proxmox"
