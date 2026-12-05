@@ -29,3 +29,10 @@ k3s_extra_kubelet_args:
   - "eviction-soft=memory.available<1536Mi"
   - "eviction-soft-grace-period=memory.available=30s"
   - "eviction-hard=memory.available<1024Mi"
+
+# Keep the kubelet default image GC (85/80) here instead of the 65/55 role default. The GPU
+# portal scales the LLM and ComfyUI workloads to 0 while Wolf runs, so their 4-7 GB images
+# look unused; at 65/55 the kubelet would delete them and every switch would re-pull them.
+# Wolf's game images live in its dind PVC, not containerd, so GC never touches them.
+k3s_image_gc_high_threshold: 85
+k3s_image_gc_low_threshold: 80

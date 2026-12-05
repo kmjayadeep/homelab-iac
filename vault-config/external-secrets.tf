@@ -186,7 +186,6 @@ variable "external_secrets_roles" {
     torrents = {
       kubernetes_namespace = "torrents"
       secret_paths = [
-        "services/vpn/deluge-openvpn",
         "services/vpn/deluge-wireguard",
       ]
     }
