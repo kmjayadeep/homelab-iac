@@ -3,8 +3,8 @@ set +x
 set -euo pipefail
 
 # Stores a read-only GHCR token (read:packages) as a dockerconfigjson so the
-# assistant namespace can pull ghcr.io/kmjayadeep/assistant-web.
-secret_path="services/ghcr/assistant-pull"
+# binnie namespace can pull ghcr.io/kmjayadeep/binnie.
+secret_path="services/ghcr/binnie-pull"
 registry="ghcr.io"
 username="${GHCR_USERNAME:-kmjayadeep}"
 
@@ -29,12 +29,12 @@ printf '{"auths":{"%s":{"auth":"%s"}}}' "$registry" "$auth" \
 unset auth
 
 vault kv metadata put -mount=homelab/kv \
-  -custom-metadata=description="GHCR pull credential for the assistant web image" \
+  -custom-metadata=description="GHCR pull credential for the Binnie image" \
   -custom-metadata=origin=github \
-  -custom-metadata=owner=assistant \
+  -custom-metadata=owner=binnie \
   -custom-metadata=managed-by=manual \
   -custom-metadata=last-rotated-at="$(date -u +%Y-%m-%d)" \
   -custom-metadata=scope="ghcr-read-packages" \
   "$secret_path" >/dev/null
 
-printf 'Imported the assistant GHCR pull credential and metadata without printing its value.\n'
+printf 'Imported the Binnie GHCR pull credential and metadata without printing its value.\n'

@@ -106,7 +106,7 @@ lists property names only, never values.
 | BookOrbit PostgreSQL identity | `services/postgresql/bookorbit` | `password`; host, port, database, and username remain in application configuration |
 | Vault Raft snapshot backup | `services/object-storage/vault-backup` | `endpoint`, `bucket`, `region`, `access_key`, and `secret_key`; consumed only by the Vault backup job |
 | `ghcr-secret` | `services/ghcr/baskit-pull` | `dockerconfigjson`; ESO maps it to `.dockerconfigjson` and sets the Kubernetes Secret type |
-| `ghcr-secret-vault` (assistant) | `services/ghcr/assistant-pull` | `dockerconfigjson`; read-only GHCR pull token for `ghcr.io/kmjayadeep/assistant-web`, imported with `import-ghcr-assistant-pull.sh` |
+| `ghcr-secret-vault` (binnie) | `services/ghcr/binnie-pull` | `dockerconfigjson`; read-only GHCR pull token for `ghcr.io/kmjayadeep/binnie`, imported with `import-ghcr-binnie-pull.sh` (was `services/ghcr/assistant-pull` until the rename) |
 | Assistant PostgreSQL identity | `services/postgresql/assistant` | `password`; created by `pgctl db create assistant` on Helios; host, port, database and username remain in the assistant manifests, which build `DATABASE_URL` for the Go core |
 | `fava-auth` | `apps/beancount/auth` | `auth` |
 | `fava-ledger-git` | `apps/beancount/git-sync` | `ssh_private_key` (read-only GitLab deploy key; `ssh` in the Kubernetes Secret) |
@@ -114,8 +114,8 @@ lists property names only, never values.
 | `glance-secret` AdGuard item | `services/adguard/glance` | `password` or token issued for Glance |
 | `glance-secret` Immich item | `services/immich/glance` | `api_key` issued for Glance |
 | LLM gateway client API keys | `apps/llm-gateway/core` | `api_key`; Envoy Gateway validates this key for the stable OpenAI-compatible endpoint |
-| Assistant core sign-in | `apps/assistant/core` | `auth_password_hash` (bcrypt of the single user's password) and `session_key` (random, signs session cookies); imported with `import-assistant-core-auth.sh` |
-| LiteLLM assistant virtual key | `apps/litellm/assistant` | `api_key`; LiteLLM virtual key (alias `assistant`) used only by the assistant core; imported with `import-litellm-assistant-key.sh` |
+| Binnie sign-in | `apps/binnie/core` | `auth_password_hash` (bcrypt of the single user's password) and `session_key` (random, signs session cookies); imported with `import-binnie-core-auth.sh` (was `apps/assistant/core`) |
+| LiteLLM Binnie virtual key | `apps/litellm/binnie` | `api_key`; LiteLLM virtual key (alias `assistant`, created before the rename) used only by Binnie; imported with `import-litellm-binnie-key.sh` (was `apps/litellm/assistant`) |
 | LiteLLM Open WebUI virtual key | `apps/litellm/open-webui` | `api_key`; model-scoped LiteLLM virtual key used only by Open WebUI, never the LiteLLM master key |
 | Google Gemini API key for LiteLLM | `services/gemini/litellm` | `api_key`; Gemini API key that LiteLLM maps to `GEMINI_API_KEY` for the `gemini/` provider entries (embeddings for kagent memory) |
 | DeepSeek API key for LiteLLM | `services/deepseek/litellm` | `api_key`; DeepSeek platform key that LiteLLM maps to `DEEPSEEK_API_KEY` for the Git-managed `deepseek/` entries (`deepseek-v4-flash`, `deepseek-v4-pro`); previously held only in LiteLLM's database |
