@@ -2,7 +2,7 @@
 set +x
 set -euo pipefail
 
-secret_path="apps/litellm/assistant"
+secret_path="apps/litellm/binnie"
 
 if [[ -t 0 ]]; then
   printf 'Refusing to read a key from an interactive command argument. Pipe it through stdin instead.\n' >&2
@@ -21,7 +21,7 @@ printf '%s' "$api_key" | vault kv put -mount=homelab/kv "$secret_path" api_key=-
 unset api_key
 
 vault kv metadata put -mount=homelab/kv \
-  -custom-metadata=description="LiteLLM virtual key (alias assistant) used only by the assistant core" \
+  -custom-metadata=description="LiteLLM virtual key (alias assistant) used only by Binnie" \
   -custom-metadata=origin=litellm \
   -custom-metadata=owner=litellm \
   -custom-metadata=managed-by=manual \
@@ -29,4 +29,4 @@ vault kv metadata put -mount=homelab/kv \
   -custom-metadata=scope="litellm-virtual-key;alias=assistant" \
   "$secret_path" >/dev/null
 
-printf 'Imported the assistant LiteLLM key and metadata without printing its value.\n'
+printf 'Imported the Binnie LiteLLM key and metadata without printing its value.\n'

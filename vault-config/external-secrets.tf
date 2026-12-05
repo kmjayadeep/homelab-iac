@@ -32,6 +32,15 @@ variable "external_secrets_roles" {
         "services/object-storage/baskit-backup",
       ]
     }
+    binnie = {
+      kubernetes_namespace = "binnie"
+      secret_paths = [
+        "apps/binnie/core",
+        "apps/litellm/binnie",
+        "services/ghcr/binnie-pull",
+        "services/postgresql/assistant",
+      ]
+    }
     bookorbit = {
       kubernetes_namespace = "bookorbit"
       secret_paths = [
