@@ -13,6 +13,8 @@ variable "external_secrets_roles" {
     assistant = {
       kubernetes_namespace = "assistant"
       secret_paths = [
+        "apps/assistant/core",
+        "apps/litellm/assistant",
         "services/ghcr/assistant-pull",
         "services/postgresql/assistant",
       ]
