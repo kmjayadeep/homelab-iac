@@ -114,6 +114,8 @@ lists property names only, never values.
 | `glance-secret` AdGuard item | `services/adguard/glance` | `password` or token issued for Glance |
 | `glance-secret` Immich item | `services/immich/glance` | `api_key` issued for Glance |
 | LLM gateway client API keys | `apps/llm-gateway/core` | `api_key`; Envoy Gateway validates this key for the stable OpenAI-compatible endpoint |
+| Assistant core sign-in | `apps/assistant/core` | `auth_password_hash` (bcrypt of the single user's password) and `session_key` (random, signs session cookies); imported with `import-assistant-core-auth.sh` |
+| LiteLLM assistant virtual key | `apps/litellm/assistant` | `api_key`; LiteLLM virtual key (alias `assistant`) used only by the assistant core; imported with `import-litellm-assistant-key.sh` |
 | LiteLLM Open WebUI virtual key | `apps/litellm/open-webui` | `api_key`; model-scoped LiteLLM virtual key used only by Open WebUI, never the LiteLLM master key |
 | Google Gemini API key for LiteLLM | `services/gemini/litellm` | `api_key`; Gemini API key that LiteLLM maps to `GEMINI_API_KEY` for the `gemini/` provider entries (embeddings for kagent memory) |
 | DeepSeek API key for LiteLLM | `services/deepseek/litellm` | `api_key`; DeepSeek platform key that LiteLLM maps to `DEEPSEEK_API_KEY` for the Git-managed `deepseek/` entries (`deepseek-v4-flash`, `deepseek-v4-pro`); previously held only in LiteLLM's database |
