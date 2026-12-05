@@ -10,6 +10,10 @@ variable "external_secrets_roles" {
       kubernetes_namespace = "actions-runner-system"
       secret_paths         = ["services/github/actions-runner"]
     }
+    assistant = {
+      kubernetes_namespace = "assistant"
+      secret_paths         = ["services/ghcr/assistant-pull"]
+    }
     baskit-firebase = {
       kubernetes_namespace = "baskit"
       service_account_name = "external-secrets-vault-firebase"

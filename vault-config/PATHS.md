@@ -106,6 +106,7 @@ lists property names only, never values.
 | BookOrbit PostgreSQL identity | `services/postgresql/bookorbit` | `password`; host, port, database, and username remain in application configuration |
 | Vault Raft snapshot backup | `services/object-storage/vault-backup` | `endpoint`, `bucket`, `region`, `access_key`, and `secret_key`; consumed only by the Vault backup job |
 | `ghcr-secret` | `services/ghcr/baskit-pull` | `dockerconfigjson`; ESO maps it to `.dockerconfigjson` and sets the Kubernetes Secret type |
+| `ghcr-secret-vault` (assistant) | `services/ghcr/assistant-pull` | `dockerconfigjson`; read-only GHCR pull token for `ghcr.io/kmjayadeep/assistant-web`, imported with `import-ghcr-assistant-pull.sh` |
 | `fava-auth` | `apps/beancount/auth` | `auth` |
 | `fava-ledger-git` | `apps/beancount/git-sync` | `ssh_private_key` (read-only GitLab deploy key; `ssh` in the Kubernetes Secret) |
 | `dotbintask-secret` | `apps/dotbintask/api` | `tokens` |
