@@ -27,12 +27,15 @@ session_key="$(openssl rand -base64 48 | tr -d '\n')"
 
 # Both values go through stdin as JSON, so neither shows up in the process list.
 # bcrypt and base64 output need no JSON escaping.
+# Patch when the secret exists so other keys (admin_password_hash) survive.
+kv_write=put
+vault kv get -mount=homelab/kv "$secret_path" >/dev/null 2>&1 && kv_write=patch
 printf '{"auth_password_hash":"%s","session_key":"%s"}' "$hash" "$session_key" \
-  | vault kv put -mount=homelab/kv "$secret_path" - >/dev/null
+  | vault kv "$kv_write" -mount=homelab/kv "$secret_path" - >/dev/null
 unset hash session_key
 
 vault kv metadata put -mount=homelab/kv \
-  -custom-metadata=description="Binnie sign-in: password hash and session signing key" \
+  -custom-metadata=description="Binnie sign-in: app and admin password hashes and session signing key" \
   -custom-metadata=origin=generated \
   -custom-metadata=owner=binnie \
   -custom-metadata=managed-by=manual \
