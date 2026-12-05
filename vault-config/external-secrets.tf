@@ -188,6 +188,10 @@ variable "external_secrets_roles" {
         "services/postgresql/wallabag",
       ]
     }
+    wolf = {
+      kubernetes_namespace = "wolf"
+      secret_paths         = ["services/tailscale/wolf"]
+    }
   }
 
   validation {
