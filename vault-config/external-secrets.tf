@@ -12,7 +12,10 @@ variable "external_secrets_roles" {
     }
     assistant = {
       kubernetes_namespace = "assistant"
-      secret_paths         = ["services/ghcr/assistant-pull"]
+      secret_paths = [
+        "services/ghcr/assistant-pull",
+        "services/postgresql/assistant",
+      ]
     }
     baskit-firebase = {
       kubernetes_namespace = "baskit"
