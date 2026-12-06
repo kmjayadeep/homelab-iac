@@ -118,6 +118,7 @@ lists property names only, never values.
 | LiteLLM Binnie virtual key | `apps/litellm/binnie` | `api_key`; LiteLLM virtual key (alias `assistant`, created before the rename) used only by Binnie; imported with `import-litellm-binnie-key.sh` (was `apps/litellm/assistant`) |
 | LiteLLM Open WebUI virtual key | `apps/litellm/open-webui` | `api_key`; model-scoped LiteLLM virtual key used only by Open WebUI, never the LiteLLM master key |
 | Google Gemini API key for LiteLLM | `services/gemini/litellm` | `api_key`; Gemini API key that LiteLLM maps to `GEMINI_API_KEY` for the `gemini/` provider entries (embeddings for kagent memory) |
+| Groq API key for LiteLLM | `services/groq/litellm` | `api_key`; Groq API key that LiteLLM maps to `GROQ_API_KEY` for the `whisper` entry (`groq/whisper-large-v3`, Binnie voice input); imported with `import-groq-litellm-key.sh` |
 | DeepSeek API key for LiteLLM | `services/deepseek/litellm` | `api_key`; DeepSeek platform key that LiteLLM maps to `DEEPSEEK_API_KEY` for the Git-managed `deepseek/` entries (`deepseek-v4-flash`, `deepseek-v4-pro`); previously held only in LiteLLM's database |
 | GPU portal UI basic auth | `apps/gpu-portal/ui-basic-auth` | `username`, `password`; HTTP basic-auth credential for the GPU portal, imagine and ComfyUI Ingresses; External Secrets renders the htpasswd Secret in `gpu-portal` and `comfyui` (homelab-k8s plan 0030) |
 | kagent UI basic auth | `apps/kagent/ui-basic-auth` | `username`, `password`; HTTP basic-auth credential for the kagent UI Ingress; External Secrets renders the htpasswd Secret from them (homelab-k8s plan 0019 follow-up) |
@@ -148,6 +149,7 @@ lists property names only, never values.
 | `wg-config` | `services/vpn/deluge-wireguard` | WireGuard configuration document |
 | `wallabag-config` | `apps/wallabag/core` | Symfony application secret |
 | Wallabag PostgreSQL identity | `services/postgresql/wallabag` | `password`; host, port, database, and username remain in application configuration |
+| Cloudflare Tunnel connector token | `services/cloudflare/tunnel-titania` | `token`; connector token of the remotely managed tunnel `titania` that publishes `binnie.cboxlab.com`; read by `cloudflared` in the `cloudflared` namespace; imported with `import-cloudflared-tunnel-token.sh` |
 | cert-manager and external-dns Cloudflare Secrets | `services/cloudflare/dns-cboxlab` | `api_token`; both consumers intentionally share this zone-scoped identity; future identities remain under `services/cloudflare/` |
 | `grafana-creds` | `platform/monitoring/grafana-admin` | admin username and password |
 | `alertmanager-config` | `platform/monitoring/alertmanager` | configuration document; split receiver credentials later when supported cleanly |
