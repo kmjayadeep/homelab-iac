@@ -59,6 +59,10 @@ variable "external_secrets_roles" {
       kubernetes_namespace = "cert-manager"
       secret_paths         = ["services/cloudflare/dns-cboxlab"]
     }
+    cloudflared = {
+      kubernetes_namespace = "cloudflared"
+      secret_paths         = ["services/cloudflare/tunnel-titania"]
+    }
     comfyui = {
       kubernetes_namespace = "comfyui"
       secret_paths         = ["apps/gpu-portal/ui-basic-auth"]
@@ -115,6 +119,7 @@ variable "external_secrets_roles" {
         "apps/litellm/core",
         "services/deepseek/litellm",
         "services/gemini/litellm",
+        "services/groq/litellm",
         "services/postgresql/litellm",
       ]
     }
