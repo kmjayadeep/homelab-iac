@@ -15,3 +15,10 @@ import {
   to       = cloudflare_ruleset.zone_rate_limit
   id       = "zones/${local.cboxlab_zone_id}/${each.value}"
 }
+
+# llm.cboxlab.com was created in the dashboard on 2026-12-09, pointing at titania.
+import {
+  provider = cloudflare.dns
+  to       = cloudflare_dns_record.litellm_api
+  id       = "${local.cboxlab_zone_id}/a648297cc14b526f0b3e8f16de8c6b78"
+}
