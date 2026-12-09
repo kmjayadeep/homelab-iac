@@ -10,8 +10,9 @@ variable "titania_tunnel_id" {
 }
 
 variable "custom_waf_ruleset_id" {
-  description = "ID of the zone's existing http_request_firewall_custom entrypoint ruleset, imported before the first apply"
+  description = "ID of the zone's existing http_request_firewall_custom entrypoint ruleset, if one exists; null creates it"
   type        = string
+  default     = null
 }
 
 variable "rate_limit_ruleset_id" {

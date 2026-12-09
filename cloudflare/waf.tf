@@ -1,5 +1,5 @@
-# Imported from the dashboard (imports.tf). Terraform owns every rule in the zone's custom
-# WAF phase, so a rule missing here is removed on apply.
+# Terraform owns every rule in the zone's custom WAF phase, so a rule missing here is removed
+# on apply. The zone had no custom rules before 2026-12-09, so this ruleset was created here.
 resource "cloudflare_ruleset" "zone_custom_waf" {
   provider = cloudflare.dns
 

@@ -6,8 +6,9 @@ import {
 }
 
 import {
-  to = cloudflare_ruleset.zone_custom_waf
-  id = "zones/${local.cboxlab_zone_id}/${var.custom_waf_ruleset_id}"
+  for_each = var.custom_waf_ruleset_id == null ? toset([]) : toset([var.custom_waf_ruleset_id])
+  to       = cloudflare_ruleset.zone_custom_waf
+  id       = "zones/${local.cboxlab_zone_id}/${each.value}"
 }
 
 import {
