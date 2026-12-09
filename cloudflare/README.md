@@ -1,20 +1,19 @@
 # cloudflare
 
-R2, DNS, the tunnel `titania`'s routes, zone WAF and rate-limit rules, and the
-Access app for the LiteLLM Admin UI. State is local and encrypted with git-crypt.
+R2, DNS, the tunnel `titania`'s routes, and the zone's WAF and rate-limit
+rules. State is local and encrypted with git-crypt.
 
 | File | What |
 |---|---|
 | `main.tf` | R2 bucket, Baskit DNS |
-| `tunnel.tf` | `titania` ingress (Binnie, LiteLLM API, LiteLLM UI) and their DNS records |
-| `access.tf` | Access app and owner-only policy for the LiteLLM UI |
+| `tunnel.tf` | `titania` ingress (Binnie, LiteLLM API) and the LiteLLM DNS record |
 | `waf.tf` | Zone custom WAF rules and the rate-limit rule |
 | `imports.tf` | Imports of the dashboard-made tunnel config and rulesets |
 
 ## Tokens
 
 - `CLOUDFLARE_API_TOKEN` (default provider): R2, plus Account → Cloudflare
-  Tunnel: Edit, Access: Apps and Policies: Edit.
+  Tunnel: Edit.
 - `TF_VAR_cloudflare_dns_api_token` (`dns` alias): Zone → DNS: Edit, plus
   Zone → Zone WAF: Edit for `cboxlab.com`.
 
@@ -22,8 +21,7 @@ Access app for the LiteLLM Admin UI. State is local and encrypted with git-crypt
 
 Set in `.envrc` as `TF_VAR_*`, never in a committed file:
 `titania_tunnel_id`, `custom_waf_ruleset_id`, `rate_limit_ruleset_id` (only if
-the zone already has a rate-limit rule), `zero_trust_team_name`,
-`access_allowed_email`, `litellm_ui_hostname`, `publish_litellm_api`.
+the zone already has a rate-limit rule).
 
 Ruleset IDs, without printing the token:
 
@@ -48,7 +46,8 @@ each as a whole. Before applying:
    do, copy the live `ref`, `description` and `expression` (from the command
    above) into `waf.tf`, and any live `origin_request` settings into
    `tunnel.tf`, until they don't.
-3. The Access app and policy are created before the tunnel config changes,
-   because the UI route references the app's `aud`.
+3. The WAF ruleset is applied before the tunnel route, so the path allowlist
+   is live before LiteLLM is reachable.
 
-Rollback: set `publish_litellm_api = false`, or remove the UI route, and apply.
+Rollback: remove the LiteLLM route and DNS record from `tunnel.tf` and apply.
+The LiteLLM Admin UI is not published; use it from home.
