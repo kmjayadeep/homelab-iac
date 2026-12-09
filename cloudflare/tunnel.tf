@@ -1,14 +1,15 @@
 locals {
   account_id        = "de346322c951eb2e500a79df4f02317f"
   cboxlab_zone_id   = "efad963cb5839dca8c2674cccf34e37d"
+  titania_tunnel_id = "9360aa47-6daf-417e-98a0-897ad4b58f2d"
   litellm_api_paths = join(" ", [for p in var.litellm_api_allowed_paths : "\"${p}\""])
 }
 
-# Imported from the dashboard (imports.tf). Terraform owns the whole ingress list, so a route
+# Imported from the dashboard on 2026-12-09. Terraform owns the whole ingress list, so a route
 # missing here is removed on apply. Keep the catch-all last.
 resource "cloudflare_zero_trust_tunnel_cloudflared_config" "titania" {
   account_id = local.account_id
-  tunnel_id  = var.titania_tunnel_id
+  tunnel_id  = local.titania_tunnel_id
   source     = "cloudflare"
 
   config = {
@@ -36,7 +37,7 @@ resource "cloudflare_dns_record" "litellm_api" {
 
   zone_id = local.cboxlab_zone_id
   name    = var.litellm_api_hostname
-  content = "${var.titania_tunnel_id}.cfargotunnel.com"
+  content = "${local.titania_tunnel_id}.cfargotunnel.com"
   type    = "CNAME"
   ttl     = 1
   proxied = true
