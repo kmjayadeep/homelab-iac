@@ -5,7 +5,7 @@ rules. State is local and encrypted with git-crypt.
 
 | File | What |
 |---|---|
-| `main.tf` | R2 bucket, Baskit DNS |
+| `main.tf` | R2 bucket |
 | `tunnel.tf` | `titania` ingress (Binnie, LiteLLM API) and the LiteLLM DNS record |
 | `waf.tf` | Zone custom WAF rules and the rate-limit rule |
 | `imports.tf` | Imports of the dashboard-made tunnel config and rulesets |
