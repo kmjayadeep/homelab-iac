@@ -1,0 +1,51 @@
+# Imported from the dashboard (imports.tf). Terraform owns every rule in the zone's custom
+# WAF phase, so a rule missing here is removed on apply.
+resource "cloudflare_ruleset" "zone_custom_waf" {
+  provider = cloudflare.dns
+
+  zone_id = local.cboxlab_zone_id
+  name    = "default"
+  kind    = "zone"
+  phase   = "http_request_firewall_custom"
+
+  rules = [
+    {
+      description = "Block Binnie admin"
+      expression  = "(http.host eq \"binnie.cboxlab.com\" and starts_with(http.request.uri.path, \"/admin\"))"
+      action      = "block"
+      enabled     = true
+    },
+    {
+      # Keeps /ui, /key, /config, /model, /spend, /sso and /a2a off the internet.
+      description = "LiteLLM API - allow only API paths"
+      expression  = "(http.host eq \"${var.litellm_api_hostname}\" and not http.request.uri.path in {${local.litellm_api_paths}})"
+      action      = "block"
+      enabled     = true
+    },
+  ]
+}
+
+# Free plan limits: one rule, path-only expression, 10 s period and timeout, IP per colo.
+resource "cloudflare_ruleset" "zone_rate_limit" {
+  provider = cloudflare.dns
+
+  zone_id = local.cboxlab_zone_id
+  name    = "default"
+  kind    = "zone"
+  phase   = "http_ratelimit"
+
+  rules = [
+    {
+      description = "LiteLLM API - 10 requests per 10 s per IP"
+      expression  = "(http.request.uri.path in {${local.litellm_api_paths}})"
+      action      = "block"
+      enabled     = true
+      ratelimit = {
+        characteristics     = ["cf.colo.id", "ip.src"]
+        period              = 10
+        requests_per_period = 10
+        mitigation_timeout  = 10
+      }
+    },
+  ]
+}
