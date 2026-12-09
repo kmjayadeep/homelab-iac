@@ -36,14 +36,14 @@ resource "cloudflare_ruleset" "zone_rate_limit" {
 
   rules = [
     {
-      description = "LiteLLM API - 10 requests per 10 s per IP"
+      description = "LiteLLM API - 50 requests per 10 s per IP"
       expression  = "(http.request.uri.path in {${local.litellm_api_paths}})"
       action      = "block"
       enabled     = true
       ratelimit = {
         characteristics     = ["cf.colo.id", "ip.src"]
         period              = 10
-        requests_per_period = 10
+        requests_per_period = 50
         mitigation_timeout  = 10
       }
     },
