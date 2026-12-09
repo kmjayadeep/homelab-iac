@@ -5,27 +5,20 @@ resource "cloudflare_r2_bucket" "postgres-cosmos-backup" {
   jurisdiction  = "eu"
 }
 
-resource "cloudflare_dns_record" "baskit" {
-  provider = cloudflare.dns
+# Baskit's Firebase CNAME and TXT were removed in the dashboard (now an AAAA 100:: record,
+# not managed here). Drop them from state without touching Cloudflare.
+removed {
+  from = cloudflare_dns_record.baskit
 
-  zone_id = "efad963cb5839dca8c2674cccf34e37d"
-  name    = "baskit.cboxlab.com"
-  content = "baskit-b54b5.web.app"
-  type    = "CNAME"
-  ttl     = 300
-  proxied = false
-
-  comment = "Baskit Firebase hosting - managed by Terraform"
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_dns_record" "baskit_verification" {
-  provider = cloudflare.dns
+removed {
+  from = cloudflare_dns_record.baskit_verification
 
-  zone_id = "efad963cb5839dca8c2674cccf34e37d"
-  name    = "baskit.cboxlab.com"
-  content = "hosting-site=baskit-b54b5"
-  type    = "TXT"
-  ttl     = 300
-
-  comment = "Baskit Firebase hosting verification - managed by Terraform"
+  lifecycle {
+    destroy = false
+  }
 }
