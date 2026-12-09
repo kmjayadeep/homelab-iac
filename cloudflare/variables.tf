@@ -31,3 +31,9 @@ variable "litellm_api_allowed_paths" {
   type        = list(string)
   default     = ["/v1/chat/completions", "/v1/models", "/v1/embeddings"]
 }
+
+variable "litellm_ui_public" {
+  description = "Leave the LiteLLM Admin UI reachable on the API hostname behind LiteLLM's own login; false enforces the API path allowlist"
+  type        = bool
+  default     = true
+}

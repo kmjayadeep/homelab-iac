@@ -17,10 +17,11 @@ resource "cloudflare_ruleset" "zone_custom_waf" {
     },
     {
       # Keeps /ui, /key, /config, /model, /spend, /sso and /a2a off the internet.
+      # Disabled while litellm_ui_public is true; set it to false to close the Admin UI.
       description = "LiteLLM API - allow only API paths"
       expression  = "(http.host eq \"${var.litellm_api_hostname}\" and not http.request.uri.path in {${local.litellm_api_paths}})"
       action      = "block"
-      enabled     = true
+      enabled     = !var.litellm_ui_public
     },
   ]
 }

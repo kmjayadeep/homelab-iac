@@ -50,4 +50,6 @@ each as a whole. Before applying:
    is live before LiteLLM is reachable.
 
 Rollback: remove the LiteLLM route and DNS record from `tunnel.tf` and apply.
-The LiteLLM Admin UI is not published; use it from home.
+While `litellm_ui_public` is true (the default), the LiteLLM Admin UI is
+reachable on the API hostname behind LiteLLM's own login. Set it to false and
+apply to enforce the API path allowlist and close the UI.
