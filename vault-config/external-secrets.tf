@@ -158,6 +158,16 @@ variable "external_secrets_roles" {
       service_account_name = "external-secrets-vault-thanos"
       secret_paths         = ["services/object-storage/thanos"]
     }
+    nightshift = {
+      kubernetes_namespace = "nightshift"
+      secret_paths = [
+        "apps/litellm/nightshift",
+        "apps/nightshift/core",
+        "services/ghcr/nightshift-pull",
+        "services/github/nightshift",
+        "services/postgresql/nightshift",
+      ]
+    }
     open-webui = {
       kubernetes_namespace = "open-webui"
       secret_paths = [
