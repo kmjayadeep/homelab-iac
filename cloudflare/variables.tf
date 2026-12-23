@@ -10,6 +10,12 @@ variable "litellm_api_hostname" {
   default     = "llm.cboxlab.com"
 }
 
+variable "skarp_hostname" {
+  description = "Public hostname for Skarp, behind its own sign-in"
+  type        = string
+  default     = "skarp.cboxlab.com"
+}
+
 variable "litellm_api_allowed_paths" {
   description = "Exact paths allowed on the LiteLLM API hostname; the WAF blocks every other path"
   type        = list(string)

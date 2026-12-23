@@ -23,6 +23,12 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "titania" {
         service  = "http://litellm.litellm.svc.cluster.local:4000"
       },
       {
+        # Added in the dashboard, which also made its DNS record (not managed here, like Binnie's).
+        # Skarp's own sign-in is all that guards it.
+        hostname = var.skarp_hostname
+        service  = "http://skarp.skarp.svc.cluster.local:80"
+      },
+      {
         service = "http_status:404"
       },
     ]
