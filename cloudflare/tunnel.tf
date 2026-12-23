@@ -23,6 +23,11 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "titania" {
         service  = "http://litellm.litellm.svc.cluster.local:4000"
       },
       {
+        # Skarp's own sign-in is all that guards it, so apply this only once that is deployed.
+        hostname = var.skarp_hostname
+        service  = "http://skarp.skarp.svc.cluster.local:80"
+      },
+      {
         service = "http_status:404"
       },
     ]
@@ -43,6 +48,21 @@ resource "cloudflare_dns_record" "litellm_api" {
   proxied = true
 
   comment = "LiteLLM API via tunnel titania - managed by Terraform"
+
+  depends_on = [cloudflare_zero_trust_tunnel_cloudflared_config.titania]
+}
+
+resource "cloudflare_dns_record" "skarp" {
+  provider = cloudflare.dns
+
+  zone_id = local.cboxlab_zone_id
+  name    = var.skarp_hostname
+  content = "${local.titania_tunnel_id}.cfargotunnel.com"
+  type    = "CNAME"
+  ttl     = 1
+  proxied = true
+
+  comment = "Skarp via tunnel titania - managed by Terraform"
 
   depends_on = [cloudflare_zero_trust_tunnel_cloudflared_config.titania]
 }

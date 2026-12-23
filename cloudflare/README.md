@@ -6,7 +6,7 @@ rules. State is local and encrypted with git-crypt.
 | File | What |
 |---|---|
 | `main.tf` | R2 bucket |
-| `tunnel.tf` | `titania` ingress (Binnie, LiteLLM API) and the LiteLLM DNS record |
+| `tunnel.tf` | `titania` ingress (Binnie, LiteLLM API, Skarp) and the LiteLLM and Skarp DNS records |
 | `waf.tf` | Zone custom WAF rules and the rate-limit rule |
 
 ## Tokens
@@ -23,7 +23,7 @@ custom WAF and rate-limit phases: a route or rule added in the dashboard is
 removed on the next apply, so add it here instead. Read the full plan before
 applying; Binnie's route and `/admin` rule should show no change.
 
-Rollback: remove the LiteLLM route and DNS record from `tunnel.tf` and apply.
+Rollback: remove the LiteLLM or Skarp route and DNS record from `tunnel.tf` and apply.
 While `litellm_ui_public` is true (the default), the LiteLLM Admin UI is
 reachable on the API hostname behind LiteLLM's own login. Set it to false and
 apply to enforce the API path allowlist and close the UI.
