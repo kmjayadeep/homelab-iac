@@ -2,7 +2,7 @@ terraform {
   required_providers {
     minio = {
       source  = "aminueza/minio"
-      version = "3.48.2"
+      version = "3.49.1"
     }
   }
   required_version = "~> 1.15"
